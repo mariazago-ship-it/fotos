@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Maria Fernanda - CS Pro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            /* Fallback para background escuro */
+            background-color: #020617; 
+        }
+        ::selection {
+            background-color: #164e63; /* cyan-900 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-300 font-mono p-4 md:p-8">
+
+    <!-- Game HUD Container -->
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Top Bar / Header -->
+        <header class="border-2 border-cyan-500/50 bg-slate-900/80 p-6 rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.2)] relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+                <i data-lucide="gamepad-2" class="w-[120px] h-[120px]"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+                <!-- Avatar Player -->
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-cyan-500 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-500"></div>
+                    <div class="w-32 h-32 bg-slate-800 rounded-full flex items-center justify-center text-cyan-400 border-4 border-cyan-500 relative z-10 shadow-xl overflow-hidden">
+                        <img 
+                            src="https://raw.githubusercontent.com/mariazago-ship-it/fotos/23fac38e40e59f83ff2a0c5ca331315949819f51/image.png" 
+                            alt="Maria Fernanda Avatar" 
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-cyan-600 text-white px-3 py-1 rounded border-2 border-cyan-400 text-xs font-bold tracking-widest z-20 whitespace-nowrap">
+                        LVL 30 CS PRO
+                    </div>
+                </div>
+
+                <!-- Character Info -->
+                <div class="text-center md:text-left flex-1">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
+                        <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight uppercase">Maria Fernanda</h1>
+                        <i data-lucide="target" class="text-cyan-400 animate-pulse w-7 h-7"></i>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-4 text-sm">
+                        <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded text-cyan-400 font-bold flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> CLASSE: CS ESTRATEGISTA
+                        </span>
+                        <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded text-slate-400 flex items-center gap-2">
+                            <i data-lucide="car-front" class="w-4 h-4"></i> GUILDA: INTELIGÊNCIA AUTOMOTIVA
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left Column: Lore & Arsenal -->
+            <div class="space-y-6 lg:col-span-1">
+                
+                <!-- Character Lore -->
+                <section class="border-2 border-slate-700 bg-slate-900 p-6 rounded-xl relative">
+                    <div class="absolute -top-3 left-4 bg-slate-950 px-2 text-cyan-400 font-bold flex items-center gap-2 text-sm">
+                        <i data-lucide="scroll" class="w-4 h-4"></i> LORE (BACKGROUND)
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mt-2 text-justify">
+                        Forjada no intenso <em>Reino Jurídico</em>, MF desenvolveu uma capacidade analítica impecável e a arte da argumentação irrefutável. 
+                        <br><br>
+                        Hoje, ela aplica essa inteligência no front da <strong>Inteligência Automotiva</strong>. Atuando no mercado de tecnologia para seminovos, sua missão é unir dados, capacitação e a força da comunidade para garantir que cada cliente alcance o ápice do sucesso, transformando a satisfação no primeiro impacto em uma receita recorrente e inquebrável.
+                    </p>
+                </section>
+
+                <!-- Arsenal (CS Tools & Focus) -->
+                <section class="border-2 border-slate-700 bg-slate-900 p-6 rounded-xl relative">
+                    <div class="absolute -top-3 left-4 bg-slate-950 px-2 text-emerald-400 font-bold flex items-center gap-2 text-sm">
+                        <i data-lucide="database" class="w-4 h-4"></i> ARSENAL (RECURSOS)
+                    </div>
+                    <div class="mt-3 space-y-3">
+                        <div class="flex items-start gap-3 bg-slate-800/50 p-3 rounded border border-slate-700 hover:border-emerald-500/50 transition-colors">
+                            <i data-lucide="network" class="text-emerald-400 shrink-0 mt-0.5 w-5 h-5"></i>
+                            <div>
+                                <h4 class="text-emerald-300 font-bold text-sm">Rede Comunitária</h4>
+                                <p class="text-xs text-slate-500">Construção de uma <strong>comunidade forte</strong> para engajamento e troca de valor entre clientes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-slate-800/50 p-3 rounded border border-slate-700 hover:border-cyan-500/50 transition-colors">
+                            <i data-lucide="graduation-cap" class="text-cyan-400 shrink-0 mt-0.5 w-5 h-5"></i>
+                            <div>
+                                <h4 class="text-cyan-300 font-bold text-sm">Grimório Educacional</h4>
+                                <p class="text-xs text-slate-500">Foco na <strong>capacitação do cliente</strong> para garantir a adoção da tecnologia automotiva.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-slate-800/50 p-3 rounded border border-slate-700 hover:border-purple-500/50 transition-colors">
+                            <i data-lucide="line-chart" class="text-purple-400 shrink-0 mt-0.5 w-5 h-5"></i>
+                            <div>
+                                <h4 class="text-purple-300 font-bold text-sm">Lente de Dados</h4>
+                                <p class="text-xs text-slate-500">Uso de <strong>análise de dados e inteligência</strong> para prever o comportamento e a saúde da carteira.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: CS Stats & Metrics Quests -->
+            <div class="space-y-6 lg:col-span-2">
+                
+                <!-- Attributes / CS Skills -->
+                <section class="border-2 border-slate-700 bg-slate-900 p-6 rounded-xl relative">
+                    <div class="absolute -top-3 left-4 bg-slate-950 px-2 text-blue-400 font-bold flex items-center gap-2 text-sm">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> STATUS DE CS (COMO O DIREITO COMPLEMENTA)
+                    </div>
+                    
+                    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Skill 1 -->
+                        <div class="bg-slate-950 p-3 rounded border border-slate-800 group">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-200">
+                                    <i data-lucide="shield-check" class="text-emerald-400 w-4 h-4"></i> Customer Advocacy
+                                </span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-1.5 rounded">LVL 100</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mb-2">Defesa visceral do cliente</div>
+                            <div class="w-full bg-slate-800 h-2 rounded-sm overflow-hidden relative">
+                                <div class="bg-emerald-500 h-full relative group-hover:brightness-125 transition-all" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2 -->
+                        <div class="bg-slate-950 p-3 rounded border border-slate-800 group">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-200">
+                                    <i data-lucide="users" class="text-blue-400 w-4 h-4"></i> Contorno de Objeções
+                                </span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-1.5 rounded">LVL 95</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mb-2">Baseado em resolução de conflitos</div>
+                            <div class="w-full bg-slate-800 h-2 rounded-sm overflow-hidden relative">
+                                <div class="bg-blue-500 h-full relative group-hover:brightness-125 transition-all" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3 -->
+                        <div class="bg-slate-950 p-3 rounded border border-slate-800 group">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-200">
+                                    <i data-lucide="database" class="text-purple-400 w-4 h-4"></i> Análise de Risco (Health)
+                                </span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-1.5 rounded">LVL 90</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mb-2">Leitura de contratos e dados</div>
+                            <div class="w-full bg-slate-800 h-2 rounded-sm overflow-hidden relative">
+                                <div class="bg-purple-500 h-full relative group-hover:brightness-125 transition-all" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 4 -->
+                        <div class="bg-slate-950 p-3 rounded border border-slate-800 group">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-200">
+                                    <i data-lucide="book-open" class="text-cyan-400 w-4 h-4"></i> Customer Enablement
+                                </span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-1.5 rounded">LVL 85</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mb-2">Capacitação e treinamento</div>
+                            <div class="w-full bg-slate-800 h-2 rounded-sm overflow-hidden relative">
+                                <div class="bg-cyan-500 h-full relative group-hover:brightness-125 transition-all" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Active Quests (CS Metrics Focus) -->
+                <section class="border-2 border-slate-700 bg-slate-900 p-6 rounded-xl relative">
+                    <div class="absolute -top-3 left-4 bg-slate-950 px-2 text-amber-400 font-bold flex items-center gap-2 text-sm">
+                        <i data-lucide="target" class="w-4 h-4"></i> MISSÕES ATIVAS (MÉTRICAS & OBJETIVOS)
+                    </div>
+                    
+                    <div class="mt-4 space-y-4">
+                        
+                        <!-- Quest 1: Onboarding / TTV -->
+                        <div class="relative p-4 border border-slate-600 rounded bg-gradient-to-r from-slate-800 to-slate-900 group hover:border-emerald-500/50 transition-colors">
+                            <div class="absolute top-4 right-4 text-slate-600 group-hover:text-emerald-400 transition-colors">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-emerald-400 font-bold flex items-center gap-2 text-lg">
+                                <span class="bg-emerald-400/10 p-1 rounded text-emerald-400"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+                                Quest: O Primeiro Impacto Rápido
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-2 font-bold">Métrica Foco: Redução do Time-to-Value (TTV)</p>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Utilizar a base educacional para capacitar a equipe do cliente rapidamente. Quanto mais rápido o lojista entender a inteligência automotiva, mais rápido ele enxerga o valor e confia na parceria.
+                            </p>
+                        </div>
+
+                        <!-- Quest 2: Retenção / Health Score -->
+                        <div class="relative p-4 border border-slate-600 rounded bg-gradient-to-r from-slate-800 to-slate-900 group hover:border-blue-500/50 transition-colors">
+                            <div class="absolute top-4 right-4 text-slate-600 group-hover:text-blue-400 transition-colors">
+                                <i data-lucide="database" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-blue-400 font-bold flex items-center gap-2 text-lg">
+                                <span class="bg-blue-400/10 p-1 rounded text-blue-400"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+                                Quest: A Fortaleza da Retenção
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-2 font-bold">Métrica Foco: Churn Zero & Health Score Positivo</p>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Atuação baseada em análise de dados contínua. Monitorar o engajamento na plataforma de seminovos para prever riscos, nutrir a comunidade e blindar a carteira contra a evasão.
+                            </p>
+                        </div>
+
+                        <!-- Quest 3: Expansão / Upsell -->
+                        <div class="relative p-4 border border-slate-600 rounded bg-gradient-to-r from-slate-800 to-slate-900 group hover:border-purple-500/50 transition-colors">
+                            <div class="absolute top-4 right-4 text-slate-600 group-hover:text-purple-400 transition-colors">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-purple-400 font-bold flex items-center gap-2 text-lg">
+                                <span class="bg-purple-400/10 p-1 rounded text-purple-400"><i data-lucide="target" class="w-4 h-4"></i></span>
+                                Quest: A Expansão Contínua
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-2 font-bold">Métrica Foco: Net Retention Rate (NRR) & Upsell</p>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Aplicar técnicas de negociação (herança jurídica) e análise de oportunidades. Evoluir o ciclo de vida da receita, oferecendo novas soluções tecnológicas da empresa para a base de clientes já engajada.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
